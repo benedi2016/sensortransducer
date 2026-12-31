@@ -8,6 +8,7 @@ const aktif=SENSOR.find(s=>s.id===ini);
 if(aktif){
  $('judul').textContent=aktif.judul;$('desk').textContent=aktif.desk;$('catatan').textContent=aktif.catatan;
  $('video').innerHTML=aktif.youtube?`<iframe src="https://www.youtube.com/embed/${aktif.youtube}" title="${aktif.judul}" allowfullscreen></iframe>`:'Tempat video animasi mahasiswa';
+ $('video').className=aktif.youtube&&aktif.vertikal?'video vertikal':'video';
  const g=$('geser');g.min=aktif.min;g.max=aktif.max;g.value=aktif.awal;
  const ubah=()=>{const v=+g.value;$('label').textContent=aktif.label(v);
   $('hasil').innerHTML=aktif.hitung(v).map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');$('gambar').innerHTML=aktif.gambar(v)};

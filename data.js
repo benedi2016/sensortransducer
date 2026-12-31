@@ -16,7 +16,7 @@ const SENSOR=[
  gambar:v=>`<circle cx="90" cy="55" r="28" fill="#ffb703" opacity="${.15+.85*v/1000}"/><path d="M130 55H265" stroke="#ffb703" stroke-width="6" stroke-dasharray="14 8" opacity="${.15+.85*v/1000}"/><circle cx="305" cy="55" r="32" fill="#fff" stroke="#14213d" stroke-width="3"/><path d="M287 45h36l-36 10h36l-36 10h36" fill="none" stroke="#e63946" stroke-width="3"/>`,
  catatan:'Model pendekatan: 10 kΩ pada 10 lux, gamma 0,7. Nilai asli tergantung tipe LDR. LDR di sisi atas, resistor 10 kΩ di sisi bawah.',
  soal:[['Saat ruangan makin terang, resistansi LDR…',['Membesar','Mengecil','Tetap'],1],['LDR peka terhadap…',['Cahaya','Kelembapan','Tekanan'],0],['Contoh penerapan LDR adalah…',['Lampu jalan otomatis','Timbangan digital','Sensor parkir ultrasonik'],0]]},
-{id:'jarak',nama:'Jarak (Ultrasonik)',judul:'Sensor Ultrasonik HC-SR04',youtube:'',
+{id:'jarak',nama:'Jarak (Ultrasonik)',judul:'Sensor Ultrasonik HC-SR04',youtube:'8suinm2te8s',vertikal:true,
  desk:'Sensor mengirim gelombang ultrasonik, lalu mengukur waktu pantulnya. Jarak = (kecepatan bunyi × waktu) / 2.',
  min:2,max:400,awal:100,label:v=>'Jarak benda: '+v+' cm',
  hitung:v=>{const c=331.3+.606*25;return [['Waktu pantul (pulang-pergi)',f(2*v/100/c*1e6,0)+' µs'],['Kecepatan bunyi (25 °C)',f(c,1)+' m/s']]},
