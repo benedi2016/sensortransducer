@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor &amp; Transducer Interaktif</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--muted:#5b6785;--pri:#1457d9;--acc:#ffb703}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+nav{position:sticky;top:0;background:var(--ink);padding:10px 16px;display:flex;gap:16px;flex-wrap:wrap;z-index:2}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+header{background:linear-gradient(135deg,#14213d,#1457d9);color:#fff;text-align:center;padding:56px 16px}
+header h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.6rem)}
+.btn{display:inline-block;background:var(--acc);color:#14213d;padding:10px 20px;border-radius:8px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+section{max-width:900px;margin:0 auto;padding:28px 16px;scroll-margin-top:50px}
+.card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 4px 18px #14213d14;margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{padding:10px 16px;border:2px solid var(--pri);background:#fff;color:var(--pri);border-radius:30px;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--pri);color:#fff}
+input[type=range]{width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.out div{background:var(--bg);border-radius:10px;padding:10px}.out b{display:block;font-size:1.4rem;color:var(--pri)}
+svg{width:100%;height:auto;background:#eaf0fb;border-radius:10px}
+.video{aspect-ratio:16/9;background:#dfe6f5;border-radius:10px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:10px}
+.video iframe{width:100%;height:100%;border:0}
+label.opt{display:block;padding:8px 10px;border:1px solid #d5ddee;border-radius:8px;margin:6px 0;cursor:pointer}
+.ok{background:#d9f5e3}.no{background:#fde0e0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+footer{text-align:center;color:var(--muted);padding:24px 16px;font-size:.9rem}
+</style>
+</head>
+<body>
+<nav><a href="#beranda">Beranda</a><a href="#materi">Materi &amp; Simulasi</a><a href="#kuis">Kuis</a><a href="#karya">Karya Mahasiswa</a><a href="#tentang">Tentang</a></nav>
+<header id="beranda">
+<h1>Sensor &amp; Transducer Interaktif</h1>
+<p>Tonton animasinya, coba simulasinya, lalu uji pemahamanmu.</p>
+<a class="btn" href="#materi">Mulai Belajar</a>
+</header>
+
+<section id="materi">
+<h2>Materi &amp; Simulasi</h2>
+<div class="tabs" id="tabs"></div>
+<div class="card">
+  <h3 id="judul"></h3><p id="desk"></p>
+  <div class="video" id="video"></div>
+</div>
+<div class="card">
+  <h3>Simulasi</h3>
+  <svg viewBox="0 0 400 110" id="gambar" role="img" aria-label="Ilustrasi simulasi"></svg>
+  <p><label for="geser" id="label"></label></p>
+  <input type="range" id="geser">
+  <div class="out" id="hasil"></div>
+  <small id="catatan"></small>
+</div>
+</section>
+
+<section id="kuis">
+<h2>Kuis: <span id="namaKuis"></span></h2>
+<div class="card"><form id="form"></form><button class="btn" id="cek" type="button">Periksa Jawaban</button> <b id="skor" aria-live="polite"></b></div>
+</section>
+
+<section id="karya"><h2>Karya Mahasiswa</h2><div class="grid" id="galeri"></div></section>
+
+<section id="tentang"><h2>Tentang</h2><div class="card">
+<p>Media pembelajaran hasil proyek akhir mata kuliah <b>Sensor dan Transducer</b>, Prodi D3 Teknik Elektronika, Politeknik Piksi Ganesha Indonesia, Kebumen.</p>
+<p>Dosen pengampu: [Nama Dosen]</p></div></section>
+<footer>&copy; 2026 Prodi D3 Teknik Elektronika &middot; Contoh tampilan (prototipe)</footer>
+
+<script>
+// ====== BAGIAN YANG DIEDIT: isi youtube dengan ID video (teks setelah "v=") ======
+const f=(n,d=2)=>n.toLocaleString('id-ID',{maximumFractionDigits:d});
+const SENSOR=[
+{nama:'Suhu (NTC)',judul:'Termistor NTC',youtube:'',
+ desk:'Resistansi NTC turun ketika suhu naik. Dengan rangkaian pembagi tegangan, perubahan resistansi diubah menjadi perubahan tegangan.',
+ min:0,max:100,awal:25,label:v=>'Suhu: '+v+' °C',
+ hitung:v=>{const r=10000*Math.exp(3950*(1/(v+273.15)-1/298.15));return [['Resistansi NTC',f(r/1000)+' kΩ'],['Tegangan keluaran',f(5*10000/(10000+r))+' V']]},
+ gambar:v=>`<rect x="185" y="10" width="30" height="80" rx="15" fill="#fff" stroke="#14213d"/><rect x="192" y="${82-v*.66}" width="16" height="${v*.66+4}" fill="#e63946"/><circle cx="200" cy="90" r="17" fill="#e63946"/>`,
+ catatan:'Model ideal: R25 = 10 kΩ, B = 3950, Vcc = 5 V, NTC di sisi atas, resistor 10 kΩ di sisi bawah.',
+ soal:[['Jika suhu naik, resistansi NTC akan…',['Turun','Naik','Tetap'],0],['NTC adalah singkatan dari…',['Negative Temperature Coefficient','Normal Thermal Circuit','New Temperature Control'],0],['Rangkaian untuk mengubah resistansi menjadi tegangan adalah…',['Penyearah','Pembagi tegangan','Osilator'],1]]},
+{nama:'Cahaya (LDR)',judul:'Light Dependent Resistor',youtube:'',
+ desk:'Resistansi LDR mengecil ketika cahaya yang mengenainya semakin terang.',
+ min:1,max:1000,awal:100,label:v=>'Intensitas cahaya: '+v+' lux',
+ hitung:v=>{const r=10000*Math.pow(v/10,-.7);return [['Resistansi LDR',f(r/1000)+' kΩ'],['Tegangan keluaran',f(5*10000/(10000+r))+' V']]},
+ gambar:v=>`<circle cx="90" cy="55" r="28" fill="#ffb703" opacity="${.15+.85*v/1000}"/><path d="M130 55H265" stroke="#ffb703" stroke-width="6" stroke-dasharray="14 8" opacity="${.15+.85*v/1000}"/><circle cx="305" cy="55" r="32" fill="#fff" stroke="#14213d" stroke-width="3"/><path d="M287 45h36l-36 10h36l-36 10h36" fill="none" stroke="#e63946" stroke-width="3"/>`,
+ catatan:'Model pendekatan: 10 kΩ pada 10 lux, gamma 0,7. Nilai asli tergantung tipe LDR. LDR di sisi atas, resistor 10 kΩ di sisi bawah.',
+ soal:[['Saat ruangan makin terang, resistansi LDR…',['Membesar','Mengecil','Tetap'],1],['LDR peka terhadap…',['Cahaya','Kelembapan','Tekanan'],0],['Contoh penerapan LDR adalah…',['Lampu jalan otomatis','Timbangan digital','Sensor parkir ultrasonik'],0]]},
+{nama:'Jarak (Ultrasonik)',judul:'Sensor Ultrasonik HC-SR04',youtube:'',
+ desk:'Sensor mengirim gelombang ultrasonik, lalu mengukur waktu pantulnya. Jarak = (kecepatan bunyi × waktu) / 2.',
+ min:2,max:400,awal:100,label:v=>'Jarak benda: '+v+' cm',
+ hitung:v=>{const c=331.3+.606*25;return [['Waktu pantul (pulang-pergi)',f(2*v/100/c*1e6,0)+' µs'],['Kecepatan bunyi (25 °C)',f(c,1)+' m/s']]},
+ gambar:v=>{const x=70+v*.75;return `<rect x="15" y="30" width="35" height="50" rx="6" fill="#14213d"/><path d="M55 55H${x}" stroke="#1457d9" stroke-width="4" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="32" to="0" dur="1s" repeatCount="indefinite"/></path><rect x="${x}" y="20" width="14" height="70" fill="#e63946"/>`},
+ catatan:'Rentang ukur umum HC-SR04 sekitar 2–400 cm.',
+ soal:[['Besaran yang diukur langsung oleh HC-SR04 adalah…',['Waktu pantul','Intensitas cahaya','Suhu benda'],0],['Mengapa hasil waktu × kecepatan dibagi 2?',['Ada dua sensor','Gelombang menempuh jarak pergi dan pulang','Tegangannya 5 V'],1],['Gelombang yang dipakai adalah…',['Inframerah','Bunyi ultrasonik','Radio FM'],1]]}
+];
+const KARYA=[
+ {judul:'Animasi Termistor NTC',nama:'[Nama Mahasiswa]',angkatan:'[Angkatan]'},
+ {judul:'Animasi LDR',nama:'[Nama Mahasiswa]',angkatan:'[Angkatan]'},
+ {judul:'Animasi Sensor Ultrasonik',nama:'[Nama Mahasiswa]',angkatan:'[Angkatan]'}
+];
+// ====== AKHIR BAGIAN EDIT ======
+
+const $=id=>document.getElementById(id);let aktif;
+function geser(){const v=+$('geser').value;$('label').textContent=aktif.label(v);
+ $('hasil').innerHTML=aktif.hitung(v).map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');$('gambar').innerHTML=aktif.gambar(v)}
+function pilih(i){aktif=SENSOR[i];[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('judul').textContent=aktif.judul;$('desk').textContent=aktif.desk;$('namaKuis').textContent=aktif.nama;$('catatan').textContent=aktif.catatan;
+ $('video').innerHTML=aktif.youtube?`<iframe src="https://www.youtube.com/embed/${aktif.youtube}" title="${aktif.judul}" allowfullscreen></iframe>`:'Tempat video animasi mahasiswa';
+ const g=$('geser');g.min=aktif.min;g.max=aktif.max;g.value=aktif.awal;geser();
+ $('form').innerHTML=aktif.soal.map(([q,o],n)=>`<p><b>${n+1}. ${q}</b></p>`+o.map((t,k)=>`<label class="opt"><input type="radio" name="s${n}" value="${k}"> ${t}</label>`).join('')).join('');$('skor').textContent=''}
+SENSOR.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.nama;b.onclick=()=>pilih(i);$('tabs').append(b)});
+$('geser').oninput=geser;
+$('cek').onclick=()=>{let benar=0;aktif.soal.forEach(([,,kunci],n)=>{document.querySelectorAll(`[name=s${n}]`).forEach(r=>{const l=r.parentElement;l.classList.remove('ok','no');if(r.checked){const ok=+r.value===kunci;l.classList.add(ok?'ok':'no');if(ok)benar++}})});
+ $('skor').textContent=`Skor: ${benar} dari ${aktif.soal.length}`};
+$('galeri').innerHTML=KARYA.map(k=>`<div class="card"><h3>${k.judul}</h3><p>${k.nama}<br>${k.angkatan}</p></div>`).join('');
+pilih(0);
+</script>
+</body>
+</html>
